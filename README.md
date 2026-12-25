@@ -1,6 +1,6 @@
-# Sakila Inventory — Frontend Prototype
+# Sakila Inventory — Frontend
 
-Prototype antarmuka Sistem Informasi Manajemen Persediaan Barang Kerudung Toko Hijab Sakila. Dibangun dengan React + Vite + Tailwind CSS, memakai data dummy dan belum terhubung ke backend Laravel/database.
+Frontend Sistem Informasi Manajemen Persediaan Barang Kerudung Toko Hijab Sakila. Dibangun dengan React + Vite + Tailwind CSS dan terhubung ke backend Express `sot_backend`.
 
 ## Menjalankan proyek
 
@@ -18,17 +18,18 @@ npm run build
 npm run preview
 ```
 
-## Fitur demo
-- Dashboard ringkasan stok, tren barang masuk/keluar, dan daftar stok kritis.
-- Katalog produk/varian dengan pencarian, filter, tambah produk lokal di state, dan ekspor CSV demo.
-- Form simulasi barang masuk dan keluar yang memperbarui stok di state browser.
-- Stock opname dengan perhitungan selisih sementara.
-- Daftar rekomendasi restock berdasarkan safety stock.
-- Direktori pemasok dummy, mutasi stok contoh, laporan visual, dan gambaran role pengguna.
+Atur `VITE_API_URL` di `.env` ke base URL API, misalnya `http://localhost:3000/api/v1`, dan jalankan backend sebelum menggunakan aplikasi.
+
+## Fitur terhubung
+- Login, logout, role, dan profil pengguna.
+- Dashboard, produk/varian, kategori untuk formulir, dan pemasok.
+- Transaksi barang masuk/keluar, stock opname, dan alur restock yang tersedia.
+- Mutasi stok, notifikasi, pengaturan, serta laporan stok/mutasi/restock.
+- Ekspor CSV di browser dari data API yang dimuat.
 - Layout responsif untuk desktop dan mobile.
 
-## Batasan prototype
-Data akan kembali ke kondisi awal saat halaman dimuat ulang. Belum ada autentikasi nyata, persistensi database, barcode scanner, scheduler, WhatsApp/email gateway, persetujuan restock tersimpan, atau ekspor PDF/XLSX. Tombol yang belum terhubung memberi umpan balik demo agar tidak memberi kesan transaksi sungguhan.
+## Batasan
+Backend belum menyediakan endpoint untuk perubahan password, ekspor PDF/XLSX, atau pengiriman email/WhatsApp otomatis. UI administrasi akun, perubahan/penghapusan pemasok, CRUD kategori, dan beberapa alur detail/draft transaksi juga belum tersedia. Laporan tersedia sebagai JSON; kegagalan API ditampilkan di UI dan tidak diganti dengan data dummy.
 
 ## Dokumen sumber
 Lihat `docs/SOT.md`, `docs/UI-GUIDELINE.md`, `docs/IMPLEMENTATION_PLAN.md`, `AGENTS.md`, dan `EXECUTION_PROMPT.md`.
