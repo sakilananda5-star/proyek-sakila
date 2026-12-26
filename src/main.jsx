@@ -24,7 +24,12 @@ const adminNav = [
  {section:'RINGKASAN',items:[['Laporan',ChartNoAxesCombined],['Akun Saya',Users]]}
 ];
 
-const productImages = { 'Ceruty Babydoll': '/ceruty babydoll.jpg', Pashmina: '/pashmina.jpg' };
+const productImages = {
+  'Ceruty Babydoll': '/ceruty babydoll.jpg',
+  Pashmina: '/pashmina.jpg',
+  'instan bergo': '/instan bergo.jpeg',
+  Instan: '/instan bergo.jpeg'
+};
 const isSakilaGoName = name => typeof name === 'string' && name.toLowerCase().includes('sakila go');
 const isSakilaGoProduct = product => isSakilaGoName(product?.name);
 const isSakilaSquareName = name => typeof name === 'string' && name.toLowerCase().includes('sakila square');
@@ -32,7 +37,7 @@ const isSakilaSquareProduct = product => isSakilaSquareName(product?.name);
 const productImageFor = product => isSakilaSquareProduct(product)
  ? '/segi empat.jpg'
  : isSakilaGoProduct(product)
-  ? '/instan bergo.jpg'
+  ? '/instan bergo.jpeg'
   : product.image ?? productImages[product.model] ?? productImages[product.name] ?? '/macam-kerudung.jpg';
 
 const money = n => 'Rp ' + new Intl.NumberFormat('id-ID').format(n);
